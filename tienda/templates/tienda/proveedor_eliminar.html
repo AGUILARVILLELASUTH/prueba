@@ -1,0 +1,123 @@
+<!-- tienda/templates/tienda/proveedor_eliminar.html -->
+{% extends 'tienda/base.html' %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Tarjeta Principal con Encabezado -->
+            <div class="card shadow-lg">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i> Confirmar Eliminación</h3>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Advertencia -->
+                    <div class="alert alert-warning d-flex align-items-start mb-4">
+                        <i class="fas fa-exclamation-circle fa-lg me-3 mt-1"></i>
+                        <div>
+                            <strong>¡Atención!</strong> Al eliminar este proveedor, se perderá toda la información asociada.
+                        </div>
+                    </div>
+
+                    <!-- Pregunta de Confirmación -->
+                    <h5 class="text-muted mb-4">¿Está seguro que desea eliminar el siguiente proveedor?</h5>
+
+                    <!-- Información del Proveedor -->
+                    <div class="bg-light p-4 rounded mb-4">
+                        <h3 class="text-dark mb-4">
+                            <i class="fas fa-truck"></i> {{ proveedor.nombre }}
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <!-- Empresa -->
+                            {% if proveedor.empresa %}
+                            <div class="col-12">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-building text-primary fa-lg me-3"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Empresa</small>
+                                        <strong>{{ proveedor.empresa }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Teléfono -->
+                            {% if proveedor.telefono %}
+                            <div class="col-12">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-phone text-success fa-lg me-3"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Teléfono</small>
+                                        <strong>{{ proveedor.telefono }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Email -->
+                            {% if proveedor.email %}
+                            <div class="col-12">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-envelope text-info fa-lg me-3"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Correo Electrónico</small>
+                                        <strong class="text-primary">{{ proveedor.email }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Dirección -->
+                            {% if proveedor.direccion %}
+                            <div class="col-12">
+                                <div class="d-flex align-items-start">
+                                    <i class="fas fa-map-marker-alt text-danger fa-lg me-3 mt-1"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Dirección</small>
+                                        <strong>{{ proveedor.direccion }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Fecha de Registro -->
+                            <div class="col-12">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-calendar text-secondary fa-lg me-3"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Fecha de Registro</small>
+                                        <strong>{{ proveedor.fecha_registro|date:"d/m/Y H:i" }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Confirmación -->
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between gap-3">
+                            <a href="{% url 'proveedor_lista' %}" class="btn btn-secondary btn-lg flex-fill">
+                                <i class="fas fa-times"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger btn-lg flex-fill">
+                                <i class="fas fa-trash-alt"></i> Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Nota adicional -->
+            <div class="alert alert-info mt-4">
+                <i class="fas fa-info-circle"></i>
+                <strong>Nota:</strong> Esta acción no se puede deshacer. Todos los datos serán eliminados permanentemente.
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
